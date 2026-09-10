@@ -1,8 +1,16 @@
-const API_CONFIG = Object.freeze({
+// ============================================================
+// AICTE FRONTEND API CONFIGURATION
+// ============================================================
+
+window.AICTE_API_CONFIG = Object.freeze({
     BASE_URL: "http://localhost:8002",
-    ACTION_ENDPOINT: "/api/action",
-    DEMO_MODE: false
+    ACTION_ENDPOINT: "/api/action"
 });
+
+
+// ============================================================
+// SEND ACTION TO BACKEND
+// ============================================================
 
 async function sendAction(action, data = {}) {
 
@@ -14,10 +22,16 @@ async function sendAction(action, data = {}) {
 
     console.log("Sending AICTE action:", payload);
 
+    const config = window.AICTE_API_CONFIG;
+
+    if (!config) {
+        throw new Error("AICTE API configuration is not initialized.");
+    }
+
     try {
 
         const response = await fetch(
-            `${API_CONFIG.BASE_URL}${API_CONFIG.ACTION_ENDPOINT}`,
+            `${config.BASE_URL}${config.ACTION_ENDPOINT}`,
             {
                 method: "POST",
                 headers: {
@@ -36,7 +50,9 @@ async function sendAction(action, data = {}) {
             const errorMessage =
                 typeof result.detail === "string"
                     ? result.detail
-                    : result.detail?.error || `HTTP ${response.status}`;
+                    : result.detail?.error ||
+                      result.error ||
+                      `HTTP ${response.status}`;
 
             throw new Error(errorMessage);
         }
@@ -46,11 +62,6 @@ async function sendAction(action, data = {}) {
     } catch (error) {
 
         console.error("AICTE API error:", error);
-
-        alert(
-            "AICTE Action API Error:\n\n" +
-            error.message
-        );
 
         throw error;
     }

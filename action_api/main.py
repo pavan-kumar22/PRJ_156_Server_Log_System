@@ -27,10 +27,7 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5500",
-        "http://127.0.0.1:5500",
-    ],
+    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -507,7 +504,7 @@ ACTION_MAP = {
         },
     ),
 
-    "generate_audit": lambda: base_log(
+        "generate_audit": lambda: base_log(
         "audit-service",
         "/api/v1/audit/generate",
         "GET",
@@ -517,6 +514,32 @@ ACTION_MAP = {
         {
             "report_type": "security",
             "generated_by": "admin",
+        },
+    ),
+
+    "view_reports": lambda: base_log(
+        "reporting-service",
+        "/api/v1/reports",
+        "GET",
+        "INFO",
+        200,
+        "Admin viewed system reports successfully",
+        {
+            "report_type": "system",
+            "viewed_by": "admin",
+        },
+    ),
+
+    "restart_service": lambda: base_log(
+        "system-management-service",
+        "/api/v1/system/restart",
+        "POST",
+        "WARNING",
+        202,
+        "Service restart request initiated by administrator",
+        {
+            "service": "aicte-demo-portal",
+            "requested_by": "admin",
         },
     ),
 }
@@ -560,7 +583,7 @@ async def execute_action(request: ActionRequest) -> dict[str, Any]:
         parents=True,
         exist_ok=True,
     )
-
+    _LOG_QUEUE.put(log_event)
     return {
         "status": "accepted",
         "action": action,
