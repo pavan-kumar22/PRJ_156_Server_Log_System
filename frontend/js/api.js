@@ -1,9 +1,9 @@
-// ============================================================
+﻿// ============================================================
 // AICTE FRONTEND API CONFIGURATION
 // ============================================================
 
 window.AICTE_API_CONFIG = Object.freeze({
-    BASE_URL: "https://valuation-fan-sorts-von.trycloudflare.com",
+    BASE_URL: "https://varying-figures-create-seats.trycloudflare.com",
     ACTION_ENDPOINT: "/api/action"
 });
 
@@ -66,3 +66,4 @@ async function sendAction(action, data = {}) {
         throw error;
     }
 }
+

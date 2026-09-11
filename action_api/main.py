@@ -1,4 +1,4 @@
-"""
+﻿"""
 AICTE Demo Portal Action API.
 
 Receives actions from the demo website and writes realistic
@@ -27,7 +27,7 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?$|https://billing-ensemble-ordinary-dat\.trycloudflare\.com$",
+    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?$|https://donation-dry-instructions-decrease\.trycloudflare\.com$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -590,3 +590,4 @@ async def execute_action(request: ActionRequest) -> dict[str, Any]:
         "message": "Demo action generated successfully",
         "event": log_event,
     }
+
