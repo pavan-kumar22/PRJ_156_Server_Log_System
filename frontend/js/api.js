@@ -3,7 +3,7 @@
 // ============================================================
 
 window.AICTE_API_CONFIG = Object.freeze({
-    BASE_URL: "http://localhost:8002",
+    BASE_URL: "https://valuation-fan-sorts-von.trycloudflare.com",
     ACTION_ENDPOINT: "/api/action"
 });
 
