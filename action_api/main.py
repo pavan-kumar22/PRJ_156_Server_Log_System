@@ -19,6 +19,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+from common.pii_sanitizer import sanitize_value
 
 app = FastAPI(
     title="AICTE Demo Action API",
@@ -27,7 +28,7 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?$|https://donation-dry-instructions-decrease\.trycloudflare\.com$",
+    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?$|https://class-village-pockets-journey\.trycloudflare\.com$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -578,7 +579,7 @@ async def execute_action(request: ActionRequest) -> dict[str, Any]:
 
     if request.data:
         log_event["payload"].update(request.data)
-
+    log_event = sanitize_value(log_event)
     LOG_FILE.parent.mkdir(
         parents=True,
         exist_ok=True,
@@ -590,4 +591,24 @@ async def execute_action(request: ActionRequest) -> dict[str, Any]:
         "message": "Demo action generated successfully",
         "event": log_event,
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

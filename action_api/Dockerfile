@@ -7,6 +7,7 @@ RUN pip install --no-cache-dir \
     uvicorn
 
 COPY action_api /app/action_api
+COPY common /app/common
 
 RUN mkdir -p /var/log/aicte
 

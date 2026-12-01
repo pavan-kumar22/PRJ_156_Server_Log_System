@@ -20,7 +20,7 @@ def mask_email(value: str) -> str:
         return f"{masked_username}@{domain}"
 
     return re.sub(
-        r"\b([A-Za-z0-9._%+-]+)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b",
+        r"(?<![A-Za-z0-9._%+*-])([A-Za-z0-9._%+-]+)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b",
         replace,
         value,
     )
@@ -42,7 +42,7 @@ def mask_phone(value: str) -> str:
         return masked
 
     return re.sub(
-        r"(?<!\d)(?:\+?\d[\d\s\-]{8,}\d)(?!\d)",
+        r"(?<![A-Za-z0-9])(?:\+?\d[\d\s\-]{8,}\d)(?![A-Za-z0-9])",
         replace,
         value,
     )
@@ -70,13 +70,24 @@ def mask_student_id(value: str) -> str:
         return identifier[:3] + "*" * (len(identifier) - 5) + identifier[-2:]
 
     return re.sub(
-        r"\bSTU\d{4,}\b",
+        r"\b(?:STU\d{4,}|\d{5}[A-Z]{2,4}\d{4})\b",
         replace,
         value,
         flags=re.IGNORECASE,
     )
 
+def mask_aadhaar(value: str) -> str:
+    """Mask 12-digit Aadhaar-like identifiers."""
 
+    def replace(match: re.Match[str]) -> str:
+        digits = re.sub(r"\D", "", match.group(0))
+        return "*" * (len(digits) - 4) + digits[-4:]
+
+    return re.sub(
+        r"(?<![A-Za-z0-9])(?:\d{4}[ -]?){2}\d{4}(?![A-Za-z0-9])",
+        replace,
+        value,
+    )
 def mask_ip_address(value: str) -> str:
     """Partially mask IPv4 addresses."""
 
@@ -104,6 +115,7 @@ def sanitize_text(value: str) -> str:
     sanitized = mask_pan(sanitized)
     sanitized = mask_student_id(sanitized)
     sanitized = mask_phone(sanitized)
+    sanitized = mask_aadhaar(sanitized)
     sanitized = mask_ip_address(sanitized)
 
     return sanitized

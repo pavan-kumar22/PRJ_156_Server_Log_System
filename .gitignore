@@ -27,3 +27,27 @@ htmlcov/
 
 .DS_Store
 Thumbs.db
+
+# Local benchmark data and sensitive test logs
+benchmark-data/
+*.log
+*.jsonl
+
+# Backup and temporary files
+*.backup
+*.backup.*
+*.bak
+*.before-*
+*.patch
+
+# Experimental local artifacts
+performance_results/
+
+# Local benchmark configuration and temporary PII fixtures
+docker-compose.benchmark.yml
+vector/pii_test.vrl
+vector/vector.benchmark.toml*
+
+docker-compose.benchmark.yml
+vector/pii_test.vrl
+vector/vector.benchmark.toml*

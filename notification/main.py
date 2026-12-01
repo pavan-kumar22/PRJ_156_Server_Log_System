@@ -370,13 +370,13 @@ def notify(event: NotificationRequest) -> dict[str, Any]:
     if is_duplicate_alert(event):
 
         LOGGER.info(
-            "Duplicate alert suppressed: "
-            "category=%s service=%s endpoint=%s message=%s",
-            event.category,
-            event.service,
-            event.endpoint,
-            event.message,
-        )
+    "Duplicate alert suppressed: "
+    "category=%s service=%s endpoint=%s message=%s",
+    event.category,
+    sanitize_text(event.service or ""),
+    sanitize_text(event.endpoint or ""),
+    sanitize_text(event.message),
+)
 
         return {
             "status": "suppressed",

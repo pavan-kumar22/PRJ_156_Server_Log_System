@@ -3,7 +3,7 @@
 // ============================================================
 
 window.AICTE_API_CONFIG = Object.freeze({
-    BASE_URL: "https://varying-figures-create-seats.trycloudflare.com",
+    BASE_URL: "https://enrollment-volumes-jewish-kate.trycloudflare.com",
     ACTION_ENDPOINT: "/api/action"
 });
 
@@ -66,4 +66,24 @@ async function sendAction(action, data = {}) {
         throw error;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

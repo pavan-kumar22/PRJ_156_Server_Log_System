@@ -11,7 +11,7 @@ import requests
 from fastapi import FastAPI, HTTPException, Request
 from opensearchpy import OpenSearch
 from opensearchpy.helpers import bulk
-
+from common.pii_sanitizer import sanitize_value
 from classifier.model import LogClassifier
 from classifier.schemas import (
     ClassificationRequest,
@@ -167,13 +167,19 @@ def send_notification(
 def classify_event(
     request: ClassificationRequest,
 ) -> tuple[ClassificationRequest, str, float]:
-    """Classify one event."""
+    """Sanitize and classify one event."""
 
-    category, confidence = classifier.predict(
-        request.message
+    sanitized_data = sanitize_value(request.model_dump())
+
+    sanitized_request = ClassificationRequest.model_validate(
+        sanitized_data
     )
 
-    return request, category, confidence
+    category, confidence = classifier.predict(
+        sanitized_request.message
+    )
+
+    return sanitized_request, category, confidence
 
 
 def save_classified_logs(
@@ -255,7 +261,7 @@ async def debug_vector(
 ) -> dict[str, Any]:
     """Return the raw JSON received from Vector."""
 
-    body = await request.json()
+    body = sanitize_value(await request.json())
 
     LOGGER.info(
         "RAW VECTOR REQUEST: %s",

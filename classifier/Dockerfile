@@ -11,6 +11,7 @@ RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r /app/requirements.txt
 
 COPY classifier /app/classifier
+COPY common /app/common
 
 EXPOSE 8000
 
